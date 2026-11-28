@@ -3,6 +3,7 @@
   "language": "en,en-GB",
   "files": ["**/*", ".github/**/*"],
   "words": [
+    "adr",
     "commitlint",
     "doublestar",
     "esbuild",
@@ -14,7 +15,7 @@
     "Rspack",
     "transpilable",
     "tsgolint",
-    "adr"
+    "winget"
   ],
   "ignorePaths": ["pnpm-lock.yaml"],
   "useGitignore": true
