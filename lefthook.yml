@@ -3,6 +3,9 @@ glob_matcher: doublestar
 pre-commit:
   parallel: false
   jobs:
+    - name: secrets
+      run: betterleaks git --pre-commit --redact --staged --verbose
+
     - name: format
       run: pnpm exec prettier --write {staged_files} --ignore-unknown
       stage_fixed: true
