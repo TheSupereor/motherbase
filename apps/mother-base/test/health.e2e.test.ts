@@ -5,13 +5,17 @@ import {
 } from "@nestjs/platform-fastify";
 import { Test } from "@nestjs/testing";
 import { AppModule } from "../src/app.module.js";
+import { GITHUB_WEBHOOK_SECRET } from "../src/modules/events/adapters/http/webhookSecret.token.js";
 
 describe("GET /health", () => {
   let app: NestFastifyApplication;
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
       imports: [AppModule],
-    }).compile();
+    })
+      .overrideProvider(GITHUB_WEBHOOK_SECRET)
+      .useValue("test-secret-not-real")
+      .compile();
     app = moduleRef.createNestApplication<NestFastifyApplication>(
       new FastifyAdapter(),
     );
