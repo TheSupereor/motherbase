@@ -1,0 +1,1 @@
+export const GITHUB_WEBHOOK_SECRET = "WEBHOOK_SECRET";
